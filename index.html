@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRImo Wedding — Undangan Pernikahan Raka & Nadya</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons for crisp mobile banking & wedding icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            bri: {
+              deep: '#003B73',
+              primary: '#00529C',
+              bright: '#0066CC',
+              cyan: '#00A8E8',
+              sky: '#EBF5FF',
+              orange: '#FF6B00',
+              amber: '#F5A623',
+              surface: '#F4F7FB',
+            }
+          },
+          boxShadow: {
+            'brimo': '0 10px 30px -5px rgba(0, 82, 156, 0.16), 0 4px 12px -4px rgba(0, 168, 232, 0.12)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+            'phone': '0 25px 70px -15px rgba(0, 40, 85, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & smooth animations */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: #E6EEF8;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 168, 232, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(0, 82, 156, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(255, 107, 0, 0.08) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    /* Hide scrollbar on horizontal quick pills while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Ken Burns slow zoom & pan animation for couple photos */
+    @keyframes kenBurnsSlow {
+      0% {
+        transform: scale(1) translate(0%, 0%);
+      }
+      50% {
+        transform: scale(1.1) translate(-1.5%, -1%);
+      }
+      100% {
+        transform: scale(1.04) translate(1%, 1%);
+      }
+    }
+
+    .ken-burns {
+      animation: kenBurnsSlow 14s ease-in-out infinite alternate;
+    }
+
+    /* Fade & slide up entrance */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pulse ring for music equalizer */
+    @keyframes eqBar {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+
+    .eq-bar-1 { animation: eqBar 0.75s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqBar 0.55s ease-in-out infinite 0.15s; }
+    .eq-bar-3 { animation: eqBar 0.85s ease-in-out infinite 0.3s; }
+
+    /* Shimmer gradient for BRImo card */
+    .brimo-card-gradient {
+      background: linear-gradient(135deg, #003B73 0%, #00529C 48%, #0077CC 78%, #00A8E8 100%);
+    }
+
+    .brimo-gold-shimmer {
+      background: linear-gradient(120deg, rgba(255,255,255,0) 20%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 80%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 4.5s infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-bri-cyan/20 selection:text-bri-primary">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <!-- Main Desktop Wrapper (Centers Mobile App Shell nicely on desktop/tablet, full-bleed on mobile) -->
+  <div class="min-h-screen w-full flex items-center justify-center sm:py-6 sm:px-4">
+
+    <!-- BRImo Mobile App Shell -->
+    <div id="appShell" class="relative w-full max-w-[440px] min-h-screen sm:min-h-[820px] sm:h-[90vh] sm:max-h-[880px] bg-bri-surface sm:rounded-[38px] sm:border-[6px] sm:border-slate-900 shadow-none sm:shadow-phone overflow-hidden flex flex-col">
+
+      <!-- =========================================================
+           LOCKSCREEN / SPLASH OVERLAY ("Buka Undangan" + PIN Option)
+           ========================================================= -->
+      <div id="lockScreen" class="absolute inset-0 z-50 brimo-card-gradient text-white flex flex-col justify-between p-6 overflow-y-auto transition-all duration-500">
+        <!-- Decorative Circles -->
+        <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-bri-cyan/20 blur-2xl"></div>
+        <div class="pointer-events-none absolute bottom-10 -left-24 w-72 h-72 rounded-full bg-bri-orange/20 blur-3xl"></div>
+
+        <!-- Top Brand Bar -->
+        <div class="relative z-10 flex items-center justify-between pt-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg">
+              <span class="font-extrabold text-lg tracking-tight text-white">B</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-bri-orange -ml-0.5 mt-2"></span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-lg tracking-tight">BRImo</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-bri-orange text-white px-2 py-0.5 rounded-full">Wedding</span>
+              </div>
+              <p class="text-[11px] text-sky-100/80">Undangan Pernikahan Digital Eksklusif</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-medium bg-white/10 px-2.5 py-1 rounded-full border border-white/15" id="lockClock">12:00</span>
+        </div>
+
+        <!-- Center Couple Showcase -->
+        <div class="relative z-10 my-auto py-5 text-center">
+          <div class="relative mx-auto w-36 h-36 mb-5">
+            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-bri-orange via-bri-amber to-bri-cyan p-1 animate-spin" style="animation-duration: 18s;">
+              <div class="w-full h-full rounded-full bg-bri-deep"></div>
+            </div>
+            <img
+              id="lockCoupleImg"
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+              alt="Foto Pasangan"
+              onerror="this.src='https://placehold.co/400x400/00529C/FFFFFF?text=R+%26+N'"
+              class="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] rounded-full object-cover border-2 border-white/60 shadow-xl"
+            />
+            <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-white text-bri-primary text-[11px] font-extrabold px-3 py-0.5 rounded-full shadow-md whitespace-nowrap flex items-center gap-1">
+              <i class="ph-fill ph-heart text-bri-orange"></i> Akad &amp; Resepsi
+            </div>
+          </div>
+
+          <p class="text-xs uppercase tracking-[0.2em] text-sky-200 font-semibold mb-1">The Wedding Of</p>
+          <h1 id="lockCoupleNames" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm">
+            Raka &amp; Nadya
+          </h1>
+          <p id="lockDateText" class="text-xs text-sky-100/90 mt-1.5 font-medium">
+            Jumat, 17 Desember 2027 • Gedung Serbaguna Makassar
+          </p>
+
+          <!-- Guest Name Pill -->
+          <div class="mt-4 inline-flex flex-col items-center bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5 max-w-xs mx-auto">
+            <span class="text-[10px] uppercase tracking-wider text-sky-200">Kepada Yth. Tamu Undangan</span>
+            <span id="lockGuestName" class="text-sm font-bold text-white mt-0.5">Bapak / Ibu / Saudara/i</span>
+          </div>
+
+          <!-- Optional Quick 6-Digit PIN Bypass / Security Fun Touch -->
+          <div class="mt-5 max-w-[260px] mx-auto">
+            <button
+              type="button"
+              id="togglePinBoxBtn"
+              class="text-[11px] text-sky-200 hover:text-white underline underline-offset-4 inline-flex items-center gap-1 transition"
+            >
+              <i class="ph ph-lock-key"></i> Masuk dengan PIN Spesial (Opsional: 171227)
+            </button>
+
+            <div id="pinInputBox" class="hidden mt-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-2.5">
+              <div class="flex items-center gap-2">
+                <input
+                  id="pinCodeInput"
+                  type="password"
+                  maxlength="6"
+                  inputmode="numeric"
+                  placeholder="PIN (171227)"
+                  class="w-full bg-white/15 text-white placeholder-sky-200/70 text-center text-sm font-bold tracking-[0.35em] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-bri-amber"
+                />
+                <button
+                  type="button"
+                  id="verifyPinBtn"
+                  class="bg-bri-amber hover:bg-amber-400 text-slate-900 font-bold text-xs px-3 py-2.5 rounded-xl transition shrink-0"
+                >
+                  OK
+                </button>
+              </div>
+              <p id="pinFeedback" class="text-[10px] text-amber-200 mt-1.5 hidden"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action: Buka Undangan + Music Trigger -->
+        <div class="relative z-10 space-y-2.5 pb-1">
+          <button
+            type="button"
+            id="openInvitationBtn"
+            class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-bri-orange via-[#FF7E1D] to-bri-amber text-white font-extrabold text-sm shadow-xl shadow-orange-950/30 hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i class="ph-fill ph-envelope-open text-lg"></i>
+            <span>Buka Undangan &amp; Putar Musik</span>
+          </button>
+          <p class="text-[10px] text-center text-sky-100/75 flex items-center justify-center gap-1">
+            <i class="ph-fill ph-music-notes text-bri-amber"></i>
+            <span>Musik MP3 akan diputar jika URL audio tersedia</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           MAIN APPLICATION HEADER (BRImo Top Bar + Music & Edit Controls)
+           ========================================================= -->
+      <header class="bg-bri-primary text-white px-4 pt-3 pb-3.5 shrink-0 shadow-sm z-30">
+        <!-- Mini Top Status / Brand Row -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
+              <span class="font-extrabold text-base leading-none">B</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-bri-orange mt-2"></span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-sm tracking-tight">BRImo</span>
+                <span class="text-[10px] bg-bri-cyan/25 text-sky-100 border border-bri-cyan/40 px-1.5 py-0.2 rounded-md font-semibold">WEDDING</span>
+              </div>
+              <p class="text-[10px] text-sky-200 leading-tight" id="headerCoupleSub">Raka &amp; Nadya • 17 Des 2027</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Music Toggle, Lockscreen, Edit Mode -->
+          <div class="flex items-center gap-1.5">
+            <!-- Music Toggle Pill with Equalizer -->
+            <button
+              type="button"
+              id="musicToggleBtn"
+              title="Putar / Jeda Musik"
+              class="h-8 px-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/20 flex items-center gap-1.5 text-xs font-semibold transition cursor-pointer"
+            >
+              <span id="eqBars" class="flex items-end gap-[2px] h-4 w-3.5 justify-center">
+                <span class="w-[3px] h-1.5 bg-bri-amber rounded-full"></span>
+                <span class="w-[3px] h-2.5 bg-bri-amber rounded-full"></span>
+                <span class="w-[3px] h-1.5 bg-bri-amber rounded-full"></span>
+              </span>
+              <span id="musicBtnLabel" class="text-[11px]">Musik</span>
+            </button>
+
+            <!-- Open Audio/Video Config Modal -->
+            <button
+              type="button"
+              id="openMediaModalBtn"
+              title="Pengaturan Musik & Video"
+              class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 border border-white/20 flex items-center justify-center transition cursor-pointer"
+            >
+              <i class="ph ph-sliders-horizontal text-base"></i>
+            </button>
+
+            <!-- Edit Data Mode Button -->
+            <button
+              type="button"
+              id="openEditorBtn"
+              title="Mode Edit Data Undangan"
+              class="h-8 px-2.5 rounded-xl bg-bri-orange hover:bg-[#e55f00] active:scale-95 text-white flex items-center gap-1 text-[11px] font-bold shadow-sm transition cursor-pointer"
+            >
+              <i class="ph-bold ph-pencil-simple text-xs"></i>
+              <span>Edit</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           SCROLLABLE CONTENT AREA (Tabs / Views)
+           ========================================================= -->
+      <main id="mainScrollArea" class="flex-1 overflow-y-auto px-4 pt-3.5 pb-24 space-y-4 scroll-smooth">
+
+        <!-- =======================================================
+             TAB 1: BERANDA (BRImo Home Dashboard)
+             ======================================================= -->
+        <section id="tab-home" class="tab-panel space-y-4 animate-fade-up">
+
+          <!-- Greeting Banner -->
+          <div class="flex items-center justify-between bg-white rounded-2xl p-3.5 shadow-card border border-slate-100">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Assalamu'alaikum / Salam Hangat,</p>
+              <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+                <span id="homeGuestName">Tamu Kehormatan</span>
+                <i class="ph-fill ph-seal-check text-bri-cyan text-base"></i>
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="openLockScreen()"
+              class="text-[11px] font-bold text-bri-primary bg-bri-sky hover:bg-blue-100 px-3 py-1.5 rounded-xl transition flex items-center gap-1 cursor-pointer"
+            >
+              <i class="ph ph-lock-simple"></i> Lock
+            </button>
+          </div>
+
+          <!-- BRImo Hero Balance / "Saldo Cinta" Card -->
+          <div class="relative brimo-card-gradient rounded-3xl p-5 text-white shadow-brimo overflow-hidden">
+            <div class="pointer-events-none absolute inset-0 brimo-gold-shimmer"></div>
+            <div class="pointer-events-none -right-10 -top-10 w-36 h-36 rounded-full bg-white/10 absolute"></div>
+
+            <div class="relative z-10 flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  Rekening Cinta Utama
+                </span>
+                <span class="text-[11px] text-sky-100 font-medium">BRImo Platinum</span>
+              </div>
+              <button
+                type="button"
+                id="toggleLoveMeterBtn"
+                class="text-white/80 hover:text-white text-xs flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg transition cursor-pointer"
+              >
+                <i id="loveEyeIcon" class="ph ph-eye"></i>
+                <span id="loveEyeLabel">Sembunyi</span>
+              </button>
+            </div>
+
+            <div class="relative z-10 mb-4">
+              <p class="text-[11px] text-sky-100/80">Akumulasi Komitmen &amp; Bahagia</p>
+              <div id="loveBalanceDisplay" class="text-2xl sm:text-[26px] font-extrabold tracking-tight mt-0.5">
+                Rp 999.999.999<span class="text-sm font-semibold text-bri-amber">,00</span>
+              </div>
+              <p id="coupleFullNames" class="text-xs text-sky-100 mt-1 font-medium">
+                Raka Pratama, S.Kom &amp; Nadya Kusuma, S.Psi
+              </p>
+            </div>
+
+            <!-- Live Countdown Strip inside Card -->
+            <div class="relative z-10 bg-black/20 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-sky-100/90 mb-2 font-semibold">
+                <span class="flex items-center gap-1"><i class="ph-fill ph-timer text-bri-amber"></i> Hitung Mundur Hari Bahagia</span>
+                <span id="countdownTargetLabel" class="text-bri-amber font-bold">17 Des 2027</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="bg-white/10 rounded-xl py-1.5">
+                  <div id="cdDays" class="text-base font-extrabold text-white leading-none">00</div>
+                  <div class="text-[10px] text-sky-100/80 mt-1">Hari</div>
+                </div>
+                <div class="bg-white/10 rounded-xl py-1.5">
+                  <div id="cdHours" class="text-base font-extrabold text-white leading-none">00</div>
+                  <div class="text-[10px] text-sky-100/80 mt-1">Jam</div>
+                </div>
+                <div class="bg-white/10 rounded-xl py-1.5">
+                  <div id="cdMins" class="text-base font-extrabold text-white leading-none">00</div>
+                  <div class="text-[10px] text-sky-100/80 mt-1">Menit</div>
+                </div>
+                <div class="bg-white/10 rounded-xl py-1.5">
+                  <div id="cdSecs" class="text-base font-extrabold text-bri-amber leading-none">00</div>
+                  <div class="text-[10px] text-sky-100/80 mt-1">Detik</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BRImo Quick Action Grid (8 Menu Icons) -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Menu Utama Undangan</h3>
+              <span class="text-[11px] font-semibold text-bri-cyan">Ketuk untuk membuka</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-y-4 gap-x-2 text-center">
+              <button type="button" onclick="switchTab('event')" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-bri-sky text-bri-primary group-hover:bg-bri-primary group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-calendar-check text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Jadwal &amp; Lokasi</span>
+              </button>
+
+              <button type="button" onclick="switchTab('gallery')" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-bri-cyan group-hover:bg-bri-cyan group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-images text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Galeri Foto</span>
+              </button>
+
+              <button type="button" onclick="switchTab('gallery'); focusVideoSection();" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-bri-orange group-hover:bg-bri-orange group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-video-camera text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Video Prewed</span>
+              </button>
+
+              <button type="button" onclick="switchTab('gift')" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-bri-amber group-hover:bg-bri-amber group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-wallet text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Amplop Digital</span>
+              </button>
+
+              <button type="button" onclick="switchTab('rsvp')" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-chat-teardrop-dots text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">RSVP &amp; Ucapan</span>
+              </button>
+
+              <button type="button" onclick="switchTab('event'); focusStorySection();" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 group-hover:bg-rose-500 group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-heart-straight text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Kisah Cinta</span>
+              </button>
+
+              <button type="button" onclick="openMediaModal()" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-music-notes-plus text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Musik &amp; Audio</span>
+              </button>
+
+              <button type="button" onclick="openEditor()" class="group flex flex-col items-center gap-1.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 group-hover:bg-slate-800 group-hover:text-white transition flex items-center justify-center shadow-sm">
+                  <i class="ph-duotone ph-note-pencil text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Edit Data</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Featured Animated Photo Preview Banner on Home -->
+          <div class="bg-white rounded-3xl p-3.5 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-bri-orange animate-ping"></span>
+                <h3 class="text-xs font-extrabold text-slate-800">Momen Pilihan Pasangan</h3>
+              </div>
+              <button
+                type="button"
+                onclick="switchTab('gallery')"
+                class="text-[11px] font-bold text-bri-primary hover:underline flex items-center gap-0.5 cursor-pointer"
+              >
+                Lihat Semua <i class="ph ph-caret-right"></i>
+              </button>
+            </div>
+
+            <div
+              onclick="switchTab('gallery')"
+              class="relative h-48 rounded-2xl overflow-hidden cursor-pointer group"
+            >
+              <img
+                id="homeFeaturedPhoto"
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80"
+                alt="Prewedding Highlight"
+                onerror="this.src='https://placehold.co/800x450/00529C/FFFFFF?text=Galeri+Prewedding'"
+                class="w-full h-full object-cover ken-burns"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between text-white">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-bri-orange px-2 py-0.5 rounded-full">Ken Burns Slideshow</span>
+                  <p id="homeFeaturedCaption" class="text-xs font-bold mt-1">Senja di Kebun Raya — Awal Cerita Kita</p>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30">
+                  <i class="ph-fill ph-play text-white"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latest Activity / Ucapan Preview ("Mutasi Ucapan Terbaru") -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Mutasi Ucapan &amp; Doa</h3>
+              <button
+                type="button"
+                onclick="switchTab('rsvp')"
+                class="text-[11px] font-bold text-bri-primary hover:underline cursor-pointer"
+              >
+                Kirim Ucapan
+              </button>
+            </div>
+            <div id="homeRecentRsvpList" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             TAB 2: JADWAL & KISAH CINTA (Event, Location & Love Story)
+             ======================================================= -->
+        <section id="tab-event" class="tab-panel hidden space-y-4 animate-fade-up">
+
+          <!-- Couple Profile Card ("Profil Akun Pasangan") -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-bri-primary">Mempelai Berbahagia</span>
+              <span class="text-[11px] bg-bri-sky text-bri-primary font-bold px-2.5 py-0.5 rounded-full">Verified Couple</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <!-- Groom -->
+              <div class="bg-bri-surface rounded-2xl p-3 border border-slate-100">
+                <img
+                  id="groomPhoto"
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80"
+                  alt="Mempelai Pria"
+                  onerror="this.src='https://placehold.co/300x300/00529C/FFFFFF?text=Pria'"
+                  class="w-16 h-16 rounded-full object-cover mx-auto mb-2 border-2 border-bri-primary shadow-sm"
+                />
+                <h4 id="groomNameDisplay" class="text-xs font-extrabold text-slate-800">Raka Pratama, S.Kom</h4>
+                <p class="text-[10px] text-slate-500 mt-0.5">Putra dari</p>
+                <p id="groomParentsDisplay" class="text-[11px] font-semibold text-slate-700 leading-snug mt-0.5">
+                  Bpk. Hendra &amp; Ibu Ratna
+                </p>
+              </div>
+
+              <!-- Bride -->
+              <div class="bg-bri-surface rounded-2xl p-3 border border-slate-100">
+                <img
+                  id="bridePhoto"
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80"
+                  alt="Mempelai Wanita"
+                  onerror="this.src='https://placehold.co/300x300/00A8E8/FFFFFF?text=Wanita'"
+                  class="w-16 h-16 rounded-full object-cover mx-auto mb-2 border-2 border-bri-cyan shadow-sm"
+                />
+                <h4 id="brideNameDisplay" class="text-xs font-extrabold text-slate-800">Nadya Kusuma, S.Psi</h4>
+                <p class="text-[10px] text-slate-500 mt-0.5">Putri dari</p>
+                <p id="brideParentsDisplay" class="text-[11px] font-semibold text-slate-700 leading-snug mt-0.5">
+                  Bpk. Bambang &amp; Ibu Sari
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Akad Nikah & Resepsi Cards -->
+          <div class="space-y-3">
+            <!-- Akad -->
+            <div class="bg-white rounded-3xl p-4 shadow-card border-l-4 border-l-bri-primary border border-slate-100">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-bri-primary uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="ph-fill ph-rings text-base"></i> Akad Nikah
+                </span>
+                <span id="akadDateBadge" class="text-[11px] font-bold bg-bri-sky text-bri-primary px-2.5 py-0.5 rounded-full">
+                  Jumat, 17 Des 2027
+                </span>
+              </div>
+              <p id="akadTimeText" class="text-sm font-extrabold text-slate-800 mt-2">08.00 – 10.00 WIB</p>
+              <p id="venueNameText" class="text-xs font-bold text-slate-700 mt-1">Gedung Serbaguna Makassar</p>
+              <p id="venueAddressText" class="text-xs text-slate-500 mt-0.5">Gedung Serbaguna, Kota Makassar, Sulawesi Selatan</p>
+            </div>
+
+            <!-- Resepsi -->
+            <div class="bg-white rounded-3xl p-4 shadow-card border-l-4 border-l-bri-orange border border-slate-100">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-bri-orange uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="ph-fill ph-champagne text-base"></i> Resepsi Pernikahan
+                </span>
+                <span id="resepsiDateBadge" class="text-[11px] font-bold bg-orange-50 text-bri-orange px-2.5 py-0.5 rounded-full">
+                  Jumat, 17 Des 2027
+                </span>
+              </div>
+              <p id="resepsiTimeText" class="text-sm font-extrabold text-slate-800 mt-2">11.00 – 14.00 WIB</p>
+              <p id="venueNameText2" class="text-xs font-bold text-slate-700 mt-1">Gedung Serbaguna Makassar</p>
+              <div class="mt-3 flex items-center gap-2">
+                <a
+                  id="mapsExternalLink"
+                  href="https://maps.google.com/?q=Gedung+Serbaguna+Makassar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 py-2.5 px-3 rounded-xl bg-bri-primary hover:bg-bri-bright text-white text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                >
+                  <i class="ph-fill ph-map-trifold"></i> Buka Google Maps
+                </a>
+                <button
+                  type="button"
+                  id="copyAddressBtn"
+                  class="py-2.5 px-3 rounded-xl bg-bri-sky hover:bg-blue-100 text-bri-primary text-xs font-bold flex items-center justify-center gap-1 transition cursor-pointer"
+                >
+                  <i class="ph ph-copy"></i> Salin Alamat
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Love Story / Riwayat Perjalanan Cinta -->
+          <div id="loveStorySection" class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <i class="ph-fill ph-clock-counter-clockwise text-bri-primary text-sm"></i> Riwayat Perjalanan Cinta
+              </h3>
+              <span class="text-[11px] font-semibold text-bri-cyan">4 Milestone</span>
+            </div>
+
+            <div class="space-y-3 relative before:content-[''] before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-0.5 before:bg-bri-sky">
+              <div class="relative pl-9">
+                <span class="absolute left-1.5 top-1 w-4 h-4 rounded-full bg-bri-primary border-4 border-bri-sky"></span>
+                <span class="text-[10px] font-bold text-bri-primary bg-bri-sky px-2 py-0.5 rounded-full">2021 • Pertemuan Pertama</span>
+                <p class="text-xs font-bold text-slate-800 mt-1">Bertemu di Seminar Teknologi &amp; Kreatif</p>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Obrolan singkat tentang desain aplikasi berlanjut menjadi diskusi panjang penuh tawa.</p>
+              </div>
+
+              <div class="relative pl-9">
+                <span class="absolute left-1.5 top-1 w-4 h-4 rounded-full bg-bri-cyan border-4 border-bri-sky"></span>
+                <span class="text-[10px] font-bold text-bri-cyan bg-cyan-50 px-2 py-0.5 rounded-full">2023 • Komitmen Bersama</span>
+                <p class="text-xs font-bold text-slate-800 mt-1">Resmi Menjalin Hubungan Serius</p>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Saling mendukung karier, impian, dan tumbuh bersama dalam suka maupun duka.</p>
+              </div>
+
+              <div class="relative pl-9">
+                <span class="absolute left-1.5 top-1 w-4 h-4 rounded-full bg-bri-amber border-4 border-amber-100"></span>
+                <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">2025 • Lamaran Hangat</span>
+                <p class="text-xs font-bold text-slate-800 mt-1">Lamaran di Hadapan Keluarga Besar</p>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Restu kedua orang tua menyatukan langkah kami menuju jenjang pernikahan.</p>
+              </div>
+
+              <div class="relative pl-9">
+                <span class="absolute left-1.5 top-1 w-4 h-4 rounded-full bg-bri-orange border-4 border-orange-100"></span>
+                <span class="text-[10px] font-bold text-bri-orange bg-orange-50 px-2 py-0.5 rounded-full">17 Desember 2027 • Hari Bahagia</span>
+                <p class="text-xs font-bold text-slate-800 mt-1">Menuju Akad &amp; Resepsi Pernikahan</p>
+                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">Menyempurnakan ibadah dan membuka lembaran baru bersama doa restu Anda.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             TAB 3: GALERI FOTO & VIDEO (Photo Carousel, Lightbox & Video)
+             ======================================================= -->
+        <section id="tab-gallery" class="tab-panel hidden space-y-4 animate-fade-up">
+
+          <!-- Photo Slideshow & Gallery Card -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-bri-primary">Galeri Foto Animasi</h3>
+                <p class="text-[11px] text-slate-400">Ketuk foto untuk memperbesar (Lightbox)</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="slideshowToggleBtn"
+                  class="px-2.5 py-1 rounded-xl bg-bri-sky hover:bg-blue-100 text-bri-primary text-[11px] font-bold flex items-center gap-1 transition cursor-pointer"
+                >
+                  <i id="slideshowIcon" class="ph-fill ph-pause"></i>
+                  <span id="slideshowLabel">Auto</span>
+                </button>
+                <button
+                  type="button"
+                  id="addPhotoQuickBtn"
+                  class="px-2.5 py-1 rounded-xl bg-bri-orange text-white text-[11px] font-bold flex items-center gap-1 hover:brightness-105 transition cursor-pointer"
+                >
+                  <i class="ph-bold ph-plus"></i> Foto
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Animated Carousel Stage -->
+            <div class="relative h-60 rounded-2xl overflow-hidden bg-slate-900 shadow-inner">
+              <img
+                id="carouselMainImg"
+                src=""
+                alt="Foto Galeri"
+                onclick="openLightbox(currentPhotoIndex)"
+                onerror="this.src='https://placehold.co/800x500/00529C/FFFFFF?text=Foto+Pernikahan'"
+                class="w-full h-full object-cover ken-burns cursor-zoom-in transition-opacity duration-500"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+
+              <!-- Prev / Next Buttons -->
+              <button
+                type="button"
+                id="prevPhotoBtn"
+                aria-label="Foto sebelumnya"
+                class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-sm transition cursor-pointer"
+              >
+                <i class="ph-bold ph-caret-left"></i>
+              </button>
+              <button
+                type="button"
+                id="nextPhotoBtn"
+                aria-label="Foto berikutnya"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-sm transition cursor-pointer"
+              >
+                <i class="ph-bold ph-caret-right"></i>
+              </button>
+
+              <!-- Caption & Counter -->
+              <div class="pointer-events-none absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between text-white">
+                <p id="carouselCaption" class="text-xs font-bold pr-2"></p>
+                <span id="carouselCounter" class="text-[11px] font-bold bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-full shrink-0">1 / 4</span>
+              </div>
+            </div>
+
+            <!-- Thumbnail Strip -->
+            <div id="photoThumbnails" class="grid grid-cols-4 gap-2 mt-3"></div>
+          </div>
+
+          <!-- Pre-Wedding Video Section -->
+          <div id="videoSectionCard" class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <div class="flex items-center justify-between mb-2.5">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-bri-orange flex items-center gap-1.5">
+                  <i class="ph-fill ph-film-strip text-sm"></i> Video Pre-Wedding
+                </h3>
+                <p id="videoTitleDisplay" class="text-xs font-bold text-slate-800 mt-0.5">Cinematic Teaser — Raka &amp; Nadya</p>
+              </div>
+              <button
+                type="button"
+                onclick="openMediaModal()"
+                class="text-[11px] font-bold text-bri-primary bg-bri-sky px-2.5 py-1 rounded-xl hover:bg-blue-100 transition cursor-pointer"
+              >
+                Ganti Video
+              </button>
+            </div>
+
+            <!-- Video Player Container (Supports MP4 or YouTube/Vimeo Embed) -->
+            <div id="videoPlayerContainer" class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-video shadow-inner">
+              <!-- Dynamic content rendered by JS -->
+            </div>
+
+            <!-- Quick Sample Video Presets -->
+            <div class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <button
+                type="button"
+                onclick="setSampleVideo('mp4')"
+                class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-bri-surface hover:bg-bri-sky text-slate-700 hover:text-bri-primary border border-slate-200/70 shrink-0 transition cursor-pointer"
+              >
+                Sample MP4 #1
+              </button>
+              <button
+                type="button"
+                onclick="setSampleVideo('mp4_alt')"
+                class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-bri-surface hover:bg-bri-sky text-slate-700 hover:text-bri-primary border border-slate-200/70 shrink-0 transition cursor-pointer"
+              >
+                Sample MP4 #2
+              </button>
+              <button
+                type="button"
+                onclick="setSampleVideo('youtube')"
+                class="text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-bri-surface hover:bg-bri-sky text-slate-700 hover:text-bri-primary border border-slate-200/70 shrink-0 transition cursor-pointer"
+              >
+                YouTube Embed
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             TAB 4: AMPLOP DIGITAL / TRANSFER (BRImo Transfer & E-Wallet)
+             ======================================================= -->
+        <section id="tab-gift" class="tab-panel hidden space-y-4 animate-fade-up">
+
+          <!-- BRImo Transfer Info Banner -->
+          <div class="bg-gradient-to-r from-bri-primary to-bri-cyan rounded-3xl p-4 text-white shadow-brimo">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-100">
+              <i class="ph-fill ph-shield-check text-bri-amber text-base"></i> Amplop Digital BRImo
+            </div>
+            <p class="text-xs text-white/95 mt-1.5 leading-relaxed">
+              Doa restu Anda merupakan karunia terindah bagi kami. Jika ingin mengirimkan tanda kasih, silakan gunakan rekening atau e-wallet di bawah ini.
+            </p>
+          </div>
+
+          <!-- Account Cards List -->
+          <div id="giftAccountsList" class="space-y-3"></div>
+
+          <!-- Gift Confirmation Form ("Konfirmasi Kirim Hadiah") -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-1.5">
+              <i class="ph-fill ph-receipt text-bri-primary"></i> Konfirmasi Tanda Kasih (Opsional)
+            </h3>
+            <form id="giftConfirmForm" class="space-y-2.5">
+              <input
+                type="text"
+                id="giftSenderName"
+                required
+                placeholder="Nama Pengirim"
+                class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-bri-primary"
+              />
+              <div class="grid grid-cols-2 gap-2.5">
+                <input
+                  type="text"
+                  id="giftAmountText"
+                  required
+                  placeholder="Nominal (cth: Rp 500.000)"
+                  class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-bri-primary"
+                />
+                <input
+                  type="text"
+                  id="giftNoteText"
+                  placeholder="Pesan / Doa singkat"
+                  class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-bri-primary"
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full py-2.5 rounded-xl bg-bri-orange hover:bg-[#e55f00] text-white text-xs font-bold shadow-sm transition cursor-pointer"
+              >
+                Catat Konfirmasi Hadiah
+              </button>
+            </form>
+
+            <div id="giftConfirmationsBox" class="mt-3 space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             TAB 5: RSVP & UCAPAN (Guestbook & Attendance)
+             ======================================================= -->
+        <section id="tab-rsvp" class="tab-panel hidden space-y-4 animate-fade-up">
+
+          <!-- Attendance Summary Mini Stats -->
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-white rounded-2xl p-3 shadow-card border border-slate-100">
+              <div id="statTotalRsvp" class="text-base font-extrabold text-bri-primary">0</div>
+              <div class="text-[10px] font-semibold text-slate-500">Total Ucapan</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3 shadow-card border border-slate-100">
+              <div id="statHadirRsvp" class="text-base font-extrabold text-emerald-600">0</div>
+              <div class="text-[10px] font-semibold text-slate-500">Konfirmasi Hadir</div>
+            </div>
+            <div class="bg-white rounded-2xl p-3 shadow-card border border-slate-100">
+              <div id="statRaguRsvp" class="text-base font-extrabold text-bri-amber">0</div>
+              <div class="text-[10px] font-semibold text-slate-500">Doa / Ragu</div>
+            </div>
+          </div>
+
+          <!-- RSVP & Ucapan Form -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-bri-primary mb-3">
+              Konfirmasi Kehadiran &amp; Kirim Ucapan
+            </h3>
+            <form id="rsvpForm" class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Anda</label>
+                <input
+                  type="text"
+                  id="rsvpNameInput"
+                  required
+                  placeholder="Contoh: Dimas Aditya"
+                  class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-bri-primary"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status Kehadiran</label>
+                  <select
+                    id="rsvpStatusInput"
+                    class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-bri-primary font-semibold text-slate-700"
+                  >
+                    <option value="Hadir">Hadir</option>
+                    <option value="Masih Ragu">Masih Ragu</option>
+                    <option value="Tidak Hadir (Kirim Doa)">Tidak Hadir (Kirim Doa)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jumlah Tamu</label>
+                  <select
+                    id="rsvpGuestsInput"
+                    class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-bri-primary font-semibold text-slate-700"
+                  >
+                    <option value="1 Orang">1 Orang</option>
+                    <option value="2 Orang">2 Orang</option>
+                    <option value="Keluarga">Keluarga</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ucapan &amp; Doa Restu</label>
+                <textarea
+                  id="rsvpMessageInput"
+                  rows="3"
+                  required
+                  placeholder="Tuliskan doa dan ucapan terbaik untuk Raka & Nadya..."
+                  class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-bri-primary resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3 rounded-xl bg-bri-primary hover:bg-bri-bright text-white text-xs font-extrabold shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i class="ph-fill ph-paper-plane-right text-sm"></i>
+                <span>Kirim Ucapan &amp; Konfirmasi</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Guestbook List -->
+          <div class="bg-white rounded-3xl p-4 shadow-card border border-slate-100">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
+              Daftar Ucapan Tamu
+            </h3>
+            <div id="rsvpListContainer" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- =========================================================
+           BOTTOM NAVIGATION BAR (BRImo 5-Tab Navigation)
+           ========================================================= -->
+      <nav class="bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-2 flex items-center justify-around shrink-0 z-30">
+        <button
+          type="button"
+          data-nav="home"
+          onclick="switchTab('home')"
+          class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-bri-primary font-bold transition cursor-pointer"
+        >
+          <i class="ph-fill ph-house text-xl"></i>
+          <span class="text-[10px]">Beranda</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="event"
+          onclick="switchTab('event')"
+          class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-400 hover:text-slate-700 font-semibold transition cursor-pointer"
+        >
+          <i class="ph ph-calendar-heart text-xl"></i>
+          <span class="text-[10px]">Acara</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="gallery"
+          onclick="switchTab('gallery')"
+          class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-400 hover:text-slate-700 font-semibold transition cursor-pointer"
+        >
+          <i class="ph ph-film-slate text-xl"></i>
+          <span class="text-[10px]">Galeri</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="gift"
+          onclick="switchTab('gift')"
+          class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-400 hover:text-slate-700 font-semibold transition cursor-pointer"
+        >
+          <i class="ph ph-wallet text-xl"></i>
+          <span class="text-[10px]">Amplop</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav="rsvp"
+          onclick="switchTab('rsvp')"
+          class="nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-slate-400 hover:text-slate-700 font-semibold transition cursor-pointer"
+        >
+          <i class="ph ph-chats-circle text-xl"></i>
+          <span class="text-[10px]">Ucapan</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL FOR PHOTOS
+       ========================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-[70] bg-slate-950/92 backdrop-blur-md hidden flex-col justify-between p-4">
+    <div class="flex items-center justify-between text-white">
+      <span id="lightboxCounter" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 4</span>
+      <button
+        type="button"
+        id="closeLightboxBtn"
+        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer"
+      >
+        <i class="ph-bold ph-x text-lg"></i>
+      </button>
+    </div>
+
+    <div class="my-auto flex items-center justify-center relative">
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Preview Foto"
+        onerror="this.src='https://placehold.co/800x600/00529C/FFFFFF?text=Foto'"
+        class="max-h-[70vh] max-w-full rounded-2xl object-contain shadow-2xl"
+      />
+    </div>
+
+    <div class="text-center text-white pb-2">
+      <p id="lightboxCaption" class="text-xs font-bold mb-3"></p>
+      <div class="flex items-center justify-center gap-4">
+        <button
+          type="button"
+          id="lightboxPrevBtn"
+          class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold flex items-center gap-1 cursor-pointer"
+        >
+          <i class="ph-bold ph-arrow-left"></i> Prev
+        </button>
+        <button
+          type="button"
+          id="lightboxNextBtn"
+          class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold flex items-center gap-1 cursor-pointer"
+        >
+          Next <i class="ph-bold ph-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUDIO & VIDEO MEDIA SETTINGS MODAL
+       ========================================================= -->
+  <div id="mediaModal" class="fixed inset-0 z-[75] bg-slate-950/65 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800">Pengaturan Musik &amp; Video</h3>
+          <p class="text-[11px] text-slate-500">Masukkan URL file MP3/audio dan video pre-wedding</p>
+        </div>
+        <button
+          type="button"
+          id="closeMediaModalBtn"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"
+        >
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <!-- Music URL Setting -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-700">Musik Latar (MP3 / Audio URL)</label>
+        <div id="customAudioUrlBox" class="space-y-1.5">
+          <label class="block text-[11px] font-semibold text-slate-600">URL File MP3 / Audio</label>
+          <input
+            type="text"
+            id="customAudioUrlInput"
+            placeholder="https://example.com/lagu-pernikahan.mp3 atau lagu-kenny-g.mp3"
+            class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-bri-primary"
+          />
+        </div>
+      </div>
+
+      <!-- Video URL Setting -->
+      <div class="space-y-1.5 border-t border-slate-100 pt-3">
+        <label class="block text-xs font-bold text-slate-700">Judul &amp; URL Video Pre-Wedding</label>
+        <input
+          type="text"
+          id="videoTitleInput"
+          placeholder="Judul Video"
+          class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-bri-primary"
+        />
+        <input
+          type="url"
+          id="videoUrlInput"
+          placeholder="URL MP4 atau YouTube (https://...)"
+          class="w-full text-xs bg-bri-surface border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-bri-primary"
+        />
+        <p class="text-[10px] text-slate-400">Mendukung link langsung (.mp4) maupun tautan YouTube.</p>
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button
+          type="button"
+          id="saveMediaSettingsBtn"
+          class="flex-1 py-2.5 rounded-xl bg-bri-primary hover:bg-bri-bright text-white text-xs font-extrabold transition cursor-pointer"
+        >
+          Simpan &amp; Terapkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODE EDIT DATA DRAWER / MODAL
+       ========================================================= -->
+  <div id="editorModal" class="fixed inset-0 z-[80] bg-slate-950/65 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 sticky top-0 bg-white z-10">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-bri-orange/15 text-bri-orange px-2 py-0.5 rounded-full">Mode Edit Data</span>
+          <h3 class="text-sm font-extrabold text-slate-800 mt-1">Kustomisasi Konten Undangan</h3>
+        </div>
+        <button
+          type="button"
+          id="closeEditorBtn"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"
+        >
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <form id="editorForm" class="space-y-3.5 text-xs">
+        <!-- Couple & Guest -->
+        <div class="bg-bri-surface rounded-2xl p-3.5 space-y-2.5 border border-slate-100">
+          <p class="font-extrabold text-bri-primary uppercase tracking-wider text-[11px]">1. Pasangan &amp; Tamu</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Panggilan Pasangan</label>
+              <input id="editCoupleShort" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-semibold" required />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Tamu Undangan</label>
+              <input id="editGuestName" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-semibold" required />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap Kedua Mempelai</label>
+            <input id="editCoupleFull" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" required />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mempelai Pria</label>
+              <input id="editGroomName" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Mempelai Wanita</label>
+              <input id="editBrideName" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" required />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Orang Tua Pria</label>
+              <input id="editGroomParents" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Orang Tua Wanita</label>
+              <input id="editBrideParents" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Date, Time & Venue -->
+        <div class="bg-bri-surface rounded-2xl p-3.5 space-y-2.5 border border-slate-100">
+          <p class="font-extrabold text-bri-primary uppercase tracking-wider text-[11px]">2. Tanggal, Waktu &amp; Lokasi</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Label Tanggal</label>
+              <input id="editDateLabel" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Target Countdown (ISO)</label>
+              <input id="editCountdownIso" type="datetime-local" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" required />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jam Akad</label>
+              <input id="editAkadTime" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jam Resepsi</label>
+              <input id="editResepsiTime" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Gedung / Venue</label>
+            <input id="editVenueName" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Alamat Lengkap</label>
+            <input id="editVenueAddress" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+
+        <!-- Bank / E-Wallet Accounts -->
+        <div class="bg-bri-surface rounded-2xl p-3.5 space-y-2.5 border border-slate-100">
+          <p class="font-extrabold text-bri-primary uppercase tracking-wider text-[11px]">3. Rekening &amp; E-Wallet Amplop</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. Rekening BRI</label>
+              <input id="editBriAcc" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama BRI</label>
+              <input id="editBriHolder" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">No. E-Wallet (GoPay/OVO/Dana)</label>
+              <input id="editEwalletAcc" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama E-Wallet</label>
+              <input id="editEwalletHolder" type="text" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Custom Photo URL or Upload Local Image -->
+        <div class="bg-bri-surface rounded-2xl p-3.5 space-y-2.5 border border-slate-100">
+          <p class="font-extrabold text-bri-primary uppercase tracking-wider text-[11px]">4. Tambah Foto Galeri</p>
+          <input
+            id="newPhotoUrlInput"
+            type="url"
+            placeholder="Tempel URL gambar (https://...)"
+            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2"
+          />
+          <input
+            id="newPhotoCaptionInput"
+            type="text"
+            placeholder="Keterangan foto (cth: Akad Nikah Bahagia)"
+            class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2"
+          />
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex-1 py-2 px-3 rounded-xl bg-white border border-dashed border-bri-primary text-bri-primary font-bold text-[11px] text-center cursor-pointer hover:bg-bri-sky transition">
+              <i class="ph ph-upload-simple"></i> Pilih File Foto Lokal
+              <input id="localPhotoFileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button
+              type="button"
+              id="appendPhotoBtn"
+              class="py-2 px-3.5 rounded-xl bg-bri-cyan text-white font-bold text-[11px] hover:brightness-105 cursor-pointer"
+            >
+              + Tambah ke Galeri
+            </button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <button
+            type="submit"
+            class="flex-1 py-3 rounded-xl bg-bri-primary hover:bg-bri-bright text-white font-extrabold shadow-md transition cursor-pointer"
+          >
+            Simpan Perubahan
+          </button>
+          <button
+            type="button"
+            id="exportConfigBtn"
+            class="py-3 px-3.5 rounded-xl bg-bri-sky hover:bg-blue-100 text-bri-primary font-bold transition cursor-pointer"
+          >
+            Salin JSON
+          </button>
+          <button
+            type="button"
+            id="resetDefaultBtn"
+            class="py-3 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold transition cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+    /**
+     * Default application state representing BRImo Wedding Invitation data.
+     * Persisted in localStorage so edits remain available across reloads.
+     */
+    const DEFAULT_STATE = {
+      guestName: 'Bapak / Ibu / Saudara/i',
+      coupleShort: 'Raka & Nadya',
+      coupleFull: 'Raka Pratama, S.Kom & Nadya Kusuma, S.Psi',
+      groomName: 'Raka Pratama, S.Kom',
+      groomParents: 'Bpk. Hendra & Ibu Ratna',
+      groomPhoto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
+      brideName: 'Nadya Kusuma, S.Psi',
+      brideParents: 'Bpk. Bambang & Ibu Sari',
+      bridePhoto: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&q=80',
+      dateLabel: 'Jumat, 17 Desember 2027',
+      countdownTarget: '2027-12-17T08:00',
+      akadTime: '08.00 – 10.00 WIB',
+      resepsiTime: '11.00 – 14.00 WIB',
+      venueName: 'Gedung Serbaguna Makassar',
+      venueAddress: 'Gedung Serbaguna, Kota Makassar, Sulawesi Selatan',
+      loveBalanceMasked: false,
+      customAudioUrl: 'musik.mp3',
+      videoTitle: 'Cinematic Pre-Wedding — Raka & Nadya',
+      videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      photos: [
+        {
+          url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80',
+          caption: 'Janji Suci — Menatap Masa Depan Bersama'
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80',
+          caption: 'Senja di Kebun Raya — Awal Cerita Kita'
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80',
+          caption: 'Tawa & Hangatnya Kebersamaan'
+        },
+        {
+          url: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=80',
+          caption: 'Cincin Pengikat Dua Hati'
+        }
+      ],
+      accounts: [
+        {
+          id: 'bri',
+          bank: 'Bank BRI (BRImo)',
+          badge: 'Rekening Utama',
+          number: '0341 01 098765 50 3',
+          holder: 'Raka Pratama',
+          colorClass: 'from-bri-primary to-bri-bright'
+        },
+        {
+          id: 'ewallet',
+          bank: 'GoPay / OVO / DANA',
+          badge: 'E-Wallet Instan',
+          number: '0812 3456 7890',
+          holder: 'Nadya Kusuma',
+          colorClass: 'from-bri-cyan to-sky-600'
+        }
+      ],
+      rsvps: [
+        {
+          id: 1,
+          name: 'Andi Wijaya & Keluarga',
+          status: 'Hadir',
+          guests: '2 Orang',
+          message: 'Selamat menempuh hidup baru Raka & Nadya! Semoga sakinah, mawaddah, warahmah selamanya.',
+          time: 'Baru saja'
+        },
+        {
+          id: 2,
+          name: 'Siti Rahmawati',
+          status: 'Hadir',
+          guests: '1 Orang',
+          message: 'Ikut bahagia melihat kalian akhirnya bersatu. Lancar sampai hari H ya!',
+          time: '12 menit lalu'
+        },
+        {
+          id: 3,
+          name: 'Budi Santoso',
+          status: 'Masih Ragu',
+          guests: '2 Orang',
+          message: 'Doa terbaik dari jauh untuk kalian berdua, semoga menjadi keluarga yang penuh berkah.',
+          time: '1 jam lalu'
+        }
+      ],
+      giftConfirmations: [
+        {
+          sender: 'Keluarga Besar Pratama',
+          amount: 'Rp 1.500.000',
+          note: 'Selamat berbahagia Raka & Nadya'
+        }
+      ]
+    };
+
+    const STORAGE_KEY = 'brimo_wedding_state_17dec2027_v1';
+    let appState = loadState();
+
+    // Slideshow & Lightbox State
+    let currentPhotoIndex = 0;
+    let slideshowTimer = null;
+    let isSlideshowPlaying = true;
+    let lightboxIndex = 0;
+
+    // Audio Engine State (HTML5 Audio only)
+    let isMusicPlaying = false;
+    const htmlAudioEl = new Audio();
+    htmlAudioEl.loop = true;
+
+    /**
+     * Load saved state from localStorage safely.
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          photos: Array.isArray(parsed.photos) && parsed.photos.length ? parsed.photos : structuredClone(DEFAULT_STATE.photos),
+          accounts: Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : structuredClone(DEFAULT_STATE.accounts),
+          rsvps: Array.isArray(parsed.rsvps) ? parsed.rsvps : structuredClone(DEFAULT_STATE.rsvps),
+          giftConfirmations: Array.isArray(parsed.giftConfirmations) ? parsed.giftConfirmations : structuredClone(DEFAULT_STATE.giftConfirmations)
+        };
+      } catch (err) {
+        console.error('Gagal memuat state:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    /**
+     * Persist state to localStorage safely.
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Penyimpanan penuh atau diblokir:', err);
+      }
+    }
+
+    /**
+     * Display a floating BRImo-style toast notification.
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgMap = {
+        success: 'bg-bri-deep text-white border-bri-cyan/40',
+        warning: 'bg-amber-900 text-amber-50 border-amber-400/40',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const iconMap = {
+        success: 'ph-fill ph-check-circle text-bri-cyan',
+        warning: 'ph-fill ph-warning-circle text-bri-amber',
+        info: 'ph-fill ph-info text-sky-300'
+      };
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold transition-all duration-300 ${bgMap[type] || bgMap.info}`;
+      toast.innerHTML = `<i class="${iconMap[type] || iconMap.info} text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    /**
+     * Basic XSS escape helper for user-entered strings.
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Copy text to clipboard with fallback for iframe environments.
+     */
+    function copyToClipboard(text, label = 'Teks') {
+      if (!text) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`${label} berhasil disalin: ${text}`);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} berhasil disalin!`);
+      } catch (e) {
+        showToast('Gagal menyalin teks', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /* =========================================================================
+       MUSIC ENGINE (HTML5 Audio MP3 Support)
+       ========================================================================= */
+    async function startMusic() {
+      const audioUrl = (appState.customAudioUrl || '').trim();
+      if (!audioUrl) {
+        isMusicPlaying = false;
+        updateMusicUI();
+        showToast('URL musik MP3 belum diatur', 'warning');
+        return;
+      }
+
+      if (htmlAudioEl.src !== new URL(audioUrl, window.location.href).href) {
+        htmlAudioEl.src = audioUrl;
+      }
+
+      try {
+        await htmlAudioEl.play();
+        isMusicPlaying = true;
+        updateMusicUI();
+      } catch (err) {
+        isMusicPlaying = false;
+        updateMusicUI();
+        showToast('Gagal memutar file MP3. Periksa URL audio.', 'warning');
+      }
+    }
+
+    function pauseMusic() {
+      isMusicPlaying = false;
+      htmlAudioEl.pause();
+      updateMusicUI();
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        pauseMusic();
+        showToast('Musik latar dijeda', 'info');
+      } else {
+        startMusic().then(() => {
+          if (isMusicPlaying) {
+            showToast('Memutar musik latar', 'success');
+          }
+        });
+      }
+    }
+
+    function updateMusicUI() {
+      const label = document.getElementById('musicBtnLabel');
+      const bars = document.querySelectorAll('#eqBars span');
+      if (isMusicPlaying) {
+        label.textContent = 'On';
+        bars[0].className = 'w-[3px] bg-bri-amber rounded-full eq-bar-1';
+        bars[1].className = 'w-[3px] bg-bri-amber rounded-full eq-bar-2';
+        bars[2].className = 'w-[3px] bg-bri-amber rounded-full eq-bar-3';
+      } else {
+        label.textContent = 'Off';
+        bars.forEach(b => {
+          b.className = 'w-[3px] h-1.5 bg-white/60 rounded-full';
+        });
+      }
+    }
+
+    /* =========================================================================
+       LOCKSCREEN & PIN INTERACTION
+       ========================================================================= */
+    function openLockScreen() {
+      const lock = document.getElementById('lockScreen');
+      lock.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+      lock.classList.add('flex', 'opacity-100');
+    }
+
+    function unlockInvitation(withMusic = true) {
+      const lock = document.getElementById('lockScreen');
+      lock.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        lock.classList.add('hidden');
+      }, 450);
+
+      if (withMusic && !isMusicPlaying) {
+        startMusic();
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION TABS
+       ========================================================================= */
+    function switchTab(tabName) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => {
+        panel.classList.add('hidden');
+      });
+
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+        // Re-trigger animation
+        targetPanel.classList.remove('animate-fade-up');
+        void targetPanel.offsetWidth;
+        targetPanel.classList.add('animate-fade-up');
+      }
+
+      // Update bottom nav active state
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(btn => {
+        const isActive = btn.dataset.nav === tabName;
+        const icon = btn.querySelector('i');
+        if (isActive) {
+          btn.classList.remove('text-slate-400', 'font-semibold');
+          btn.classList.add('text-bri-primary', 'font-bold');
+          if (icon) icon.className = icon.className.replace('ph ', 'ph-fill ');
+        } else {
+          btn.classList.remove('text-bri-primary', 'font-bold');
+          btn.classList.add('text-slate-400', 'font-semibold');
+          if (icon) icon.className = icon.className.replace('ph-fill ', 'ph ');
+        }
+      });
+
+      // Scroll back to top smoothly
+      const scrollArea = document.getElementById('mainScrollArea');
+      if (scrollArea) scrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function focusVideoSection() {
+      setTimeout(() => {
+        const el = document.getElementById('videoSectionCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    }
+
+    function focusStorySection() {
+      setTimeout(() => {
+        const el = document.getElementById('loveStorySection');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    }
+
+    /* =========================================================================
+       COUNTDOWN TIMER
+       ========================================================================= */
+    function updateCountdown() {
+      const targetTime = new Date(appState.countdownTarget).getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      const daysEl = document.getElementById('cdDays');
+      const hoursEl = document.getElementById('cdHours');
+      const minsEl = document.getElementById('cdMins');
+      const secsEl = document.getElementById('cdSecs');
+
+      if (!targetTime || isNaN(targetTime) || diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minsEl.textContent = '00';
+        secsEl.textContent = '00';
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(d).padStart(2, '0');
+      hoursEl.textContent = String(h).padStart(2, '0');
+      minsEl.textContent = String(m).padStart(2, '0');
+      secsEl.textContent = String(s).padStart(2, '0');
+    }
+
+    /* =========================================================================
+       PHOTO SLIDESHOW, THUMBNAILS & LIGHTBOX
+       ========================================================================= */
+    function renderGallery() {
+      const photos = appState.photos;
+      if (!photos.length) return;
+
+      if (currentPhotoIndex >= photos.length) currentPhotoIndex = 0;
+      if (currentPhotoIndex < 0) currentPhotoIndex = photos.length - 1;
+
+      const current = photos[currentPhotoIndex];
+      const mainImg = document.getElementById('carouselMainImg');
+      const caption = document.getElementById('carouselCaption');
+      const counter = document.getElementById('carouselCounter');
+
+      mainImg.style.opacity = '0.4';
+      setTimeout(() => {
+        mainImg.src = current.url;
+        mainImg.style.opacity = '1';
+      }, 140);
+
+      caption.textContent = current.caption || 'Momen Bahagia';
+      counter.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+
+      // Update Home featured banner too
+      const homePhoto = document.getElementById('homeFeaturedPhoto');
+      const homeCaption = document.getElementById('homeFeaturedCaption');
+      const lockImg = document.getElementById('lockCoupleImg');
+
+      if (homePhoto) homePhoto.src = photos[1]?.url || current.url;
+      if (homeCaption) homeCaption.textContent = photos[1]?.caption || current.caption;
+      if (lockImg) lockImg.src = photos[0]?.url || current.url;
+
+      // Render thumbnails
+      const thumbsContainer = document.getElementById('photoThumbnails');
+      thumbsContainer.innerHTML = '';
+      photos.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative h-14 rounded-xl overflow-hidden border-2 transition cursor-pointer ${
+          idx === currentPhotoIndex ? 'border-bri-primary ring-2 ring-bri-cyan/40' : 'border-transparent opacity-75 hover:opacity-100'
+        }`;
+        btn.innerHTML = `<img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.caption)}" onerror="this.src='https://placehold.co/200x150/00529C/FFFFFF?text=Foto'" class="w-full h-full object-cover" />`;
+        btn.addEventListener('click', () => {
+          currentPhotoIndex = idx;
+          renderGallery();
+        });
+        thumbsContainer.appendChild(btn);
+      });
+    }
+
+    function nextPhoto() {
+      currentPhotoIndex = (currentPhotoIndex + 1) % appState.photos.length;
+      renderGallery();
+    }
+
+    function prevPhoto() {
+      currentPhotoIndex = (currentPhotoIndex - 1 + appState.photos.length) % appState.photos.length;
+      renderGallery();
+    }
+
+    function startSlideshow() {
+      stopSlideshow();
+      isSlideshowPlaying = true;
+      updateSlideshowBtn();
+      slideshowTimer = setInterval(() => {
+        if (isSlideshowPlaying) nextPhoto();
+      }, 4500);
+    }
+
+    function stopSlideshow() {
+      if (slideshowTimer) {
+        clearInterval(slideshowTimer);
+        slideshowTimer = null;
+      }
+    }
+
+    function toggleSlideshow() {
+      if (isSlideshowPlaying) {
+        isSlideshowPlaying = false;
+        stopSlideshow();
+        updateSlideshowBtn();
+        showToast('Slideshow otomatis dijeda', 'info');
+      } else {
+        startSlideshow();
+        showToast('Slideshow otomatis aktif', 'success');
+      }
+    }
+
+    function updateSlideshowBtn() {
+      const icon = document.getElementById('slideshowIcon');
+      const label = document.getElementById('slideshowLabel');
+      if (isSlideshowPlaying) {
+        icon.className = 'ph-fill ph-pause';
+        label.textContent = 'Auto';
+      } else {
+        icon.className = 'ph-fill ph-play';
+        label.textContent = 'Play';
+      }
+    }
+
+    function openLightbox(index) {
+      lightboxIndex = index;
+      updateLightbox();
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateLightbox() {
+      const item = appState.photos[lightboxIndex] || appState.photos[0];
+      document.getElementById('lightboxImg').src = item.url;
+      document.getElementById('lightboxCaption').textContent = item.caption || '';
+      document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${appState.photos.length}`;
+    }
+
+    /* =========================================================================
+       VIDEO PLAYER RENDERER (MP4 & YouTube Support)
+       ========================================================================= */
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function renderVideoPlayer() {
+      const container = document.getElementById('videoPlayerContainer');
+      const titleEl = document.getElementById('videoTitleDisplay');
+      titleEl.textContent = appState.videoTitle || 'Video Pre-Wedding';
+
+      const ytId = extractYouTubeId(appState.videoUrl);
+      if (ytId) {
+        container.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0"
+            title="${escapeHtml(appState.videoTitle || 'Video Pre-Wedding')}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+      } else {
+        const safeUrl = escapeHtml(appState.videoUrl || '');
+        container.innerHTML = `
+          <video
+            id="weddingVideoEl"
+            src="${safeUrl}"
+            controls
+            playsinline
+            poster="${escapeHtml(appState.photos[0]?.url || '')}"
+            class="w-full h-full object-cover bg-slate-950"
+          >
+            Browser Anda tidak mendukung pemutar video HTML5.
+          </video>
+        `;
+      }
+    }
+
+    function setSampleVideo(preset) {
+      if (preset === 'mp4') {
+        appState.videoTitle = 'Cinematic Teaser — Raka & Nadya';
+        appState.videoUrl = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+      } else if (preset === 'mp4_alt') {
+        appState.videoTitle = 'Behind The Scenes — Pre-Wedding';
+        appState.videoUrl = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4';
+      } else if (preset === 'youtube') {
+        appState.videoTitle = 'Wedding Highlight — YouTube Showcase';
+        appState.videoUrl = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ';
+      }
+      saveState();
+      renderVideoPlayer();
+      showToast(`Video diganti: ${appState.videoTitle}`);
+    }
+
+    /* =========================================================================
+       GIFT ACCOUNTS & CONFIRMATIONS
+       ========================================================================= */
+    function renderGiftAccounts() {
+      const list = document.getElementById('giftAccountsList');
+      list.innerHTML = '';
+
+      appState.accounts.forEach(acc => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-4 shadow-card border border-slate-100';
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-2xl bg-gradient-to-br ${acc.colorClass} text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
+                <i class="ph-fill ph-bank"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold text-slate-800">${escapeHtml(acc.bank)}</h4>
+                <span class="text-[10px] font-semibold text-bri-primary bg-bri-sky px-2 py-0.2 rounded-full">${escapeHtml(acc.badge)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-bri-surface rounded-2xl p-3 flex items-center justify-between border border-slate-100">
+            <div>
+              <p class="text-[10px] text-slate-400 font-medium">Nomor Rekening / Akun</p>
+              <p class="text-sm font-extrabold font-mono text-slate-800 tracking-wide mt-0.5">${escapeHtml(acc.number)}</p>
+              <p class="text-[11px] font-semibold text-slate-600 mt-0.5">a.n. ${escapeHtml(acc.holder)}</p>
+            </div>
+            <button
+              type="button"
+              onclick="copyToClipboard('${escapeHtml(acc.number)}', '${escapeHtml(acc.bank)}')"
+              class="px-3 py-2 rounded-xl bg-bri-primary hover:bg-bri-bright text-white text-xs font-bold flex items-center gap-1 shadow-sm transition cursor-pointer shrink-0"
+            >
+              <i class="ph-bold ph-copy"></i> Salin
+            </button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      renderGiftConfirmations();
+    }
+
+    function renderGiftConfirmations() {
+      const box = document.getElementById('giftConfirmationsBox');
+      if (!appState.giftConfirmations.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = appState.giftConfirmations.map(item => `
+        <div class="bg-bri-surface rounded-2xl p-2.5 border border-slate-100 flex items-center justify-between text-xs">
+          <div>
+            <span class="font-bold text-slate-800">${escapeHtml(item.sender)}</span>
+            ${item.note ? `<p class="text-[11px] text-slate-500">${escapeHtml(item.note)}</p>` : ''}
+          </div>
+          <span class="font-extrabold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-xl shrink-0">${escapeHtml(item.amount)}</span>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       RSVP & GUESTBOOK RENDERING
+       ========================================================================= */
+    function renderRsvp() {
+      const totalEl = document.getElementById('statTotalRsvp');
+      const hadirEl = document.getElementById('statHadirRsvp');
+      const raguEl = document.getElementById('statRaguRsvp');
+
+      const total = appState.rsvps.length;
+      const hadirCount = appState.rsvps.filter(r => r.status === 'Hadir').length;
+      const otherCount = total - hadirCount;
+
+      totalEl.textContent = total;
+      hadirEl.textContent = hadirCount;
+      raguEl.textContent = otherCount;
+
+      // Full guestbook list
+      const container = document.getElementById('rsvpListContainer');
+      if (!total) {
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Belum ada ucapan. Jadilah yang pertama mengirimkan doa!</p>';
+      } else {
+        container.innerHTML = appState.rsvps.map(item => {
+          const badgeStyle = item.status === 'Hadir'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : item.status === 'Masih Ragu'
+              ? 'bg-amber-50 text-amber-700 border-amber-200'
+              : 'bg-sky-50 text-bri-primary border-sky-200';
+
+          return `
+            <div class="bg-bri-surface rounded-2xl p-3 border border-slate-100">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-xs font-extrabold text-slate-800">${escapeHtml(item.name)}</h4>
+                  <span class="text-[10px] text-slate-400">${escapeHtml(item.guests)} • ${escapeHtml(item.time)}</span>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${badgeStyle}">
+                  ${escapeHtml(item.status)}
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">"${escapeHtml(item.message)}"</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Home tab recent 2 items ("Mutasi Ucapan")
+      const homeList = document.getElementById('homeRecentRsvpList');
+      const recentTwo = appState.rsvps.slice(0, 2);
+      homeList.innerHTML = recentTwo.map(item => `
+        <div class="flex items-start gap-2.5 bg-bri-surface rounded-2xl p-2.5 border border-slate-100">
+          <div class="w-8 h-8 rounded-xl bg-bri-sky text-bri-primary flex items-center justify-center font-extrabold text-xs shrink-0">
+            ${escapeHtml(item.name.charAt(0).toUpperCase())}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(item.name)}</p>
+              <span class="text-[10px] font-bold text-bri-primary shrink-0">${escapeHtml(item.status)}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">${escapeHtml(item.message)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       SYNC ALL UI ELEMENTS FROM STATE
+       ========================================================================= */
+    function renderAll() {
+      // Lockscreen & Header & Home
+      document.getElementById('lockCoupleNames').textContent = appState.coupleShort;
+      document.getElementById('lockDateText').textContent = `${appState.dateLabel} • ${appState.venueName}`;
+      document.getElementById('lockGuestName').textContent = appState.guestName;
+      document.getElementById('homeGuestName').textContent = appState.guestName;
+      document.getElementById('headerCoupleSub').textContent = `${appState.coupleShort} • ${appState.dateLabel}`;
+      document.getElementById('coupleFullNames').textContent = appState.coupleFull;
+      document.getElementById('countdownTargetLabel').textContent = appState.dateLabel;
+
+      // Love balance visibility toggle
+      const balEl = document.getElementById('loveBalanceDisplay');
+      const eyeIcon = document.getElementById('loveEyeIcon');
+      const eyeLabel = document.getElementById('loveEyeLabel');
+      if (appState.loveBalanceMasked) {
+        balEl.innerHTML = 'Rp ••• ••• •••';
+        eyeIcon.className = 'ph ph-eye-slash';
+        eyeLabel.textContent = 'Tampil';
+      } else {
+        balEl.innerHTML = 'Rp 999.999.999<span class="text-sm font-semibold text-bri-amber">,00</span>';
+        eyeIcon.className = 'ph ph-eye';
+        eyeLabel.textContent = 'Sembunyi';
+      }
+
+      // Couple & Event Tab
+      document.getElementById('groomNameDisplay').textContent = appState.groomName;
+      document.getElementById('groomParentsDisplay').textContent = appState.groomParents;
+      document.getElementById('groomPhoto').src = appState.groomPhoto;
+
+      document.getElementById('brideNameDisplay').textContent = appState.brideName;
+      document.getElementById('brideParentsDisplay').textContent = appState.brideParents;
+      document.getElementById('bridePhoto').src = appState.bridePhoto;
+
+      document.getElementById('akadDateBadge').textContent = appState.dateLabel;
+      document.getElementById('resepsiDateBadge').textContent = appState.dateLabel;
+      document.getElementById('akadTimeText').textContent = appState.akadTime;
+      document.getElementById('resepsiTimeText').textContent = appState.resepsiTime;
+      document.getElementById('venueNameText').textContent = appState.venueName;
+      document.getElementById('venueNameText2').textContent = appState.venueName;
+      document.getElementById('venueAddressText').textContent = appState.venueAddress;
+      document.getElementById('mapsExternalLink').href = `https://maps.google.com/?q=${encodeURIComponent(appState.venueName + ' ' + appState.venueAddress)}`;
+
+      renderGallery();
+      renderVideoPlayer();
+      renderGiftAccounts();
+      renderRsvp();
+      updateCountdown();
+      updateMusicUI();
+    }
+
+    /* =========================================================================
+       MEDIA & EDITOR MODALS
+       ========================================================================= */
+    function openMediaModal() {
+      document.getElementById('customAudioUrlInput').value = appState.customAudioUrl || '';
+      document.getElementById('videoTitleInput').value = appState.videoTitle || '';
+      document.getElementById('videoUrlInput').value = appState.videoUrl || '';
+
+      const modal = document.getElementById('mediaModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMediaModal() {
+      const modal = document.getElementById('mediaModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openEditor() {
+      document.getElementById('editCoupleShort').value = appState.coupleShort;
+      document.getElementById('editGuestName').value = appState.guestName;
+      document.getElementById('editCoupleFull').value = appState.coupleFull;
+      document.getElementById('editGroomName').value = appState.groomName;
+      document.getElementById('editBrideName').value = appState.brideName;
+      document.getElementById('editGroomParents').value = appState.groomParents;
+      document.getElementById('editBrideParents').value = appState.brideParents;
+      document.getElementById('editDateLabel').value = appState.dateLabel;
+      document.getElementById('editCountdownIso').value = appState.countdownTarget;
+      document.getElementById('editAkadTime').value = appState.akadTime;
+      document.getElementById('editResepsiTime').value = appState.resepsiTime;
+      document.getElementById('editVenueName').value = appState.venueName;
+      document.getElementById('editVenueAddress').value = appState.venueAddress;
+
+      document.getElementById('editBriAcc').value = appState.accounts[0]?.number || '';
+      document.getElementById('editBriHolder').value = appState.accounts[0]?.holder || '';
+      document.getElementById('editEwalletAcc').value = appState.accounts[1]?.number || '';
+      document.getElementById('editEwalletHolder').value = appState.accounts[1]?.holder || '';
+
+      document.getElementById('newPhotoUrlInput').value = '';
+      document.getElementById('newPhotoCaptionInput').value = '';
+
+      const modal = document.getElementById('editorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditor() {
+      const modal = document.getElementById('editorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS INITIALIZATION
+       ========================================================================= */
+    function initEvents() {
+      // Lockscreen open invitation button
+      document.getElementById('openInvitationBtn').addEventListener('click', () => {
+        unlockInvitation(true);
+        showToast(`Selamat datang, ${appState.guestName}!`);
+      });
+
+      // PIN optional toggle & verify
+      document.getElementById('togglePinBoxBtn').addEventListener('click', () => {
+        document.getElementById('pinInputBox').classList.toggle('hidden');
+      });
+
+      document.getElementById('verifyPinBtn').addEventListener('click', () => {
+        const pinVal = document.getElementById('pinCodeInput').value.trim();
+        const fb = document.getElementById('pinFeedback');
+        if (pinVal === '171227' || pinVal.length >= 4) {
+          fb.classList.add('hidden');
+          unlockInvitation(true);
+          showToast('PIN terverifikasi! Undangan dibuka');
+        } else {
+          fb.textContent = 'Gunakan PIN 171227 atau minimal 4 digit.';
+          fb.classList.remove('hidden');
+        }
+      });
+
+      // Music toggle & media modal
+      document.getElementById('musicToggleBtn').addEventListener('click', toggleMusic);
+      document.getElementById('openMediaModalBtn').addEventListener('click', openMediaModal);
+      document.getElementById('closeMediaModalBtn').addEventListener('click', closeMediaModal);
+
+      document.getElementById('saveMediaSettingsBtn').addEventListener('click', () => {
+        appState.customAudioUrl = document.getElementById('customAudioUrlInput').value.trim();
+        appState.videoTitle = document.getElementById('videoTitleInput').value.trim() || 'Video Pre-Wedding';
+        appState.videoUrl = document.getElementById('videoUrlInput').value.trim();
+        saveState();
+        renderVideoPlayer();
+        closeMediaModal();
+        if (isMusicPlaying) {
+          startMusic();
+        }
+        showToast('Pengaturan musik & video disimpan!');
+      });
+
+      // Love balance mask toggle
+      document.getElementById('toggleLoveMeterBtn').addEventListener('click', () => {
+        appState.loveBalanceMasked = !appState.loveBalanceMasked;
+        saveState();
+        renderAll();
+      });
+
+      // Copy address
+      document.getElementById('copyAddressBtn').addEventListener('click', () => {
+        copyToClipboard(`${appState.venueName}, ${appState.venueAddress}`, 'Alamat Acara');
+      });
+
+      // Gallery controls
+      document.getElementById('nextPhotoBtn').addEventListener('click', nextPhoto);
+      document.getElementById('prevPhotoBtn').addEventListener('click', prevPhoto);
+      document.getElementById('slideshowToggleBtn').addEventListener('click', toggleSlideshow);
+      document.getElementById('addPhotoQuickBtn').addEventListener('click', openEditor);
+
+      // Lightbox controls
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxNextBtn').addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex + 1) % appState.photos.length;
+        updateLightbox();
+      });
+      document.getElementById('lightboxPrevBtn').addEventListener('click', () => {
+        lightboxIndex = (lightboxIndex - 1 + appState.photos.length) % appState.photos.length;
+        updateLightbox();
+      });
+
+      // Gift confirmation form
+      document.getElementById('giftConfirmForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sender = document.getElementById('giftSenderName').value.trim();
+        const amount = document.getElementById('giftAmountText').value.trim();
+        const note = document.getElementById('giftNoteText').value.trim();
+        if (!sender || !amount) return;
+
+        appState.giftConfirmations.unshift({ sender, amount, note });
+        saveState();
+        renderGiftConfirmations();
+        e.target.reset();
+        showToast('Konfirmasi tanda kasih berhasil dicatat!');
+      });
+
+      // RSVP form
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('rsvpNameInput').value.trim();
+        const status = document.getElementById('rsvpStatusInput').value;
+        const guests = document.getElementById('rsvpGuestsInput').value;
+        const message = document.getElementById('rsvpMessageInput').value.trim();
+        if (!name || !message) return;
+
+        appState.rsvps.unshift({
+          id: Date.now(),
+          name,
+          status,
+          guests,
+          message,
+          time: 'Baru saja'
+        });
+        saveState();
+        renderRsvp();
+        e.target.reset();
+        showToast('Terima kasih! Ucapan & RSVP Anda telah terkirim.');
+      });
+
+      // Editor modal controls
+      document.getElementById('openEditorBtn').addEventListener('click', openEditor);
+      document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+
+      // Append photo via URL in editor
+      document.getElementById('appendPhotoBtn').addEventListener('click', () => {
+        const url = document.getElementById('newPhotoUrlInput').value.trim();
+        const caption = document.getElementById('newPhotoCaptionInput').value.trim() || 'Momen Spesial';
+        if (!url) {
+          showToast('Masukkan URL foto terlebih dahulu', 'warning');
+          return;
+        }
+        appState.photos.push({ url, caption });
+        currentPhotoIndex = appState.photos.length - 1;
+        saveState();
+        renderGallery();
+        document.getElementById('newPhotoUrlInput').value = '';
+        document.getElementById('newPhotoCaptionInput').value = '';
+        showToast('Foto baru ditambahkan ke galeri!');
+      });
+
+      // Upload local image file as Object URL for instant preview
+      document.getElementById('localPhotoFileInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        const caption = document.getElementById('newPhotoCaptionInput').value.trim() || file.name;
+        appState.photos.push({ url: objectUrl, caption });
+        currentPhotoIndex = appState.photos.length - 1;
+        renderGallery();
+        e.target.value = '';
+        showToast(`Foto lokal "${caption}" ditambahkan!`);
+      });
+
+      // Save editor form
+      document.getElementById('editorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        appState.coupleShort = document.getElementById('editCoupleShort').value.trim() || appState.coupleShort;
+        appState.guestName = document.getElementById('editGuestName').value.trim() || appState.guestName;
+        appState.coupleFull = document.getElementById('editCoupleFull').value.trim() || appState.coupleFull;
+        appState.groomName = document.getElementById('editGroomName').value.trim() || appState.groomName;
+        appState.brideName = document.getElementById('editBrideName').value.trim() || appState.brideName;
+        appState.groomParents = document.getElementById('editGroomParents').value.trim();
+        appState.brideParents = document.getElementById('editBrideParents').value.trim();
+        appState.dateLabel = document.getElementById('editDateLabel').value.trim() || appState.dateLabel;
+        appState.countdownTarget = document.getElementById('editCountdownIso').value || appState.countdownTarget;
+        appState.akadTime = document.getElementById('editAkadTime').value.trim();
+        appState.resepsiTime = document.getElementById('editResepsiTime').value.trim();
+        appState.venueName = document.getElementById('editVenueName').value.trim();
+        appState.venueAddress = document.getElementById('editVenueAddress').value.trim();
+
+        if (appState.accounts[0]) {
+          appState.accounts[0].number = document.getElementById('editBriAcc').value.trim() || appState.accounts[0].number;
+          appState.accounts[0].holder = document.getElementById('editBriHolder').value.trim() || appState.accounts[0].holder;
+        }
+        if (appState.accounts[1]) {
+          appState.accounts[1].number = document.getElementById('editEwalletAcc').value.trim() || appState.accounts[1].number;
+          appState.accounts[1].holder = document.getElementById('editEwalletHolder').value.trim() || appState.accounts[1].holder;
+        }
+
+        saveState();
+        renderAll();
+        closeEditor();
+        showToast('Semua perubahan data undangan disimpan!');
+      });
+
+      // Export JSON configuration
+      document.getElementById('exportConfigBtn').addEventListener('click', () => {
+        const jsonStr = JSON.stringify(appState, null, 2);
+        copyToClipboard(jsonStr, 'Konfigurasi JSON Undangan');
+      });
+
+      // Reset default state
+      document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = structuredClone(DEFAULT_STATE);
+        currentPhotoIndex = 0;
+        renderAll();
+        closeEditor();
+        showToast('Data dikembalikan ke pengaturan awal', 'info');
+      });
+
+      // Update lockscreen live clock
+      function tickClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const clockEl = document.getElementById('lockClock');
+        if (clockEl) clockEl.textContent = `${hh}:${mm}`;
+      }
+      tickClock();
+      setInterval(tickClock, 15000);
+      setInterval(updateCountdown, 1000);
+    }
+
+    // Boot application when DOM is ready
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initEvents();
+      startSlideshow();
+    });
+  </script>
+</body>
+</html>
